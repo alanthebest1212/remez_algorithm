@@ -1,5 +1,5 @@
 import math
-
+import json
 
 def approximated_function(x):
     return math.exp(x)
@@ -183,7 +183,15 @@ def remez_algorithm(n, a, b):
         linear_system = gaussian_eliminimation(vand_matrix)
         error_limit = linear_system[-1][-1]
         p = [linear_system[k][-1] for k in range(len(linear_system)-1)]
+        print(error - error_limit)
         error = max_error(approximated_function, p, a, b)
     return p
 
-print(remez_algorithm(4, -1, 1))
+
+def main():
+    p = remez_algorithm(6, -5, 2)
+    print(p)
+    with open("coeffs.json", "w") as f:
+        json.dump(p, f)
+
+main()

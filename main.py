@@ -173,7 +173,7 @@ def remez_algorithm(n, a, b):
     error_limit = linear_system[-1][-1]
     p = [linear_system[k][-1] for k in range(len(linear_system)-1)]
     error = max_error(approximated_function, p, a, b)
-    while (abs(error - error_limit) < 0.001):
+    while (abs(error - error_limit) > 0.001):
         data_point = []
         node = find_nodes(approximated_function, p, a, b)
         for x in node:
@@ -184,7 +184,6 @@ def remez_algorithm(n, a, b):
         error_limit = linear_system[-1][-1]
         p = [linear_system[k][-1] for k in range(len(linear_system)-1)]
         error = max_error(approximated_function, p, a, b)
-        print(error - error_limit)
     return p
 
-print(remez_algorithm(9, -1, 1))
+print(remez_algorithm(4, -1, 1))

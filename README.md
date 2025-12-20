@@ -14,8 +14,9 @@ then we want a quartic polynomial that is the minimax approximation inside the i
 print(remez_algorithm(4, -1, 1))
 
 > > > [1.000044579997097, 0.9977557342165522, 0.4991983481300676, 0.17655713879338455, 0.043792329836903336]
-> > > each index of this array indicates the coefficient for x^n, so out minimax polynomial for e^x inside [-1,1] is:
-> > > 1.000044579997097 + 0.9977557342165522x + 0.4991983481300676x^2 + 0.17655713879338455x^3 + 0.043792329836903336x^4
+
+each index of this array indicates the coefficient for x^n, so out minimax polynomial for e^x inside [-1,1] is:
+1.000044579997097 + 0.9977557342165522x + 0.4991983481300676x^2 + 0.17655713879338455x^3 + 0.043792329836903336x^4
 
 ## Theory
 
